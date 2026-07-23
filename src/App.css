@@ -1,0 +1,71 @@
+.App {
+  text-align: center;
+}
+
+.Basic {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: auto;
+  justify-content: center;
+  align-items: center;
+}
+
+.List{
+  display: flex;
+  flex-direction: column;
+  width: auto;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.UserInfo {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: auto;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+
+.Gnome{
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: auto;
+  justify-content: center;
+  align-items: center;
+}
+
+.HomeTitle {
+  font-size: xx-large;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.showUserInfo{
+  display: flex;
+  float: right;
+  font-size: 30px;
+  z-index: 10000;
+}
+
+.userIcon{
+  color: black;
+  font-size: 30px;
+}
+
+
+label,input{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.leaflet-container{
+  height: 100vh;
+  width: 100vw;
+}
+
