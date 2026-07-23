@@ -66,5 +66,5 @@ jobs:
           context: .
           file: Dockerfile.prod
           push: true
-          tags: olgatryk/container:latest
+          tags: ghcr.io/olgatryk/container:latest
         
