@@ -66,5 +66,5 @@ jobs:
           context: .
           file: Dockerfile.prod
           push: true
-          tags: ghcr.io/${{ github.repository }}:latest
+          tags: olgatryk/container:latest
         
