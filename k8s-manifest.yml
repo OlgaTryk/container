@@ -1,0 +1,60 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: gnomes-data
+spec:
+  accessModes:
+     - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gnomes-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gnomes
+  template:
+    metadata:
+      labels:
+        app: gnomes
+    spec:
+      initContainers:
+        - name: make-db-file
+          image: busybox:1.36
+          command: ["sh", "-c", "touch /data/gnome.db"]
+          volumeMounts:
+            - name: gnomes-data
+              mountPath: /data
+      containers:
+        - name: gnomes
+          image: ghcr.io/olgatryk/container:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+          volumeMounts:
+            - name: gnomes-data
+              mountPath: /app/server/gnome.db
+              subPath: gnome.db
+      volumes:
+        - name: gnomes-data
+          persistentVolumeClaim:
+            claimName: gnomes-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gnomes-service
+  namespace: default
+spec:
+  selector:
+    app: gnomes
+  type: NodePort
+  ports:
+    - port: 5000
+      targetPort: 5000
